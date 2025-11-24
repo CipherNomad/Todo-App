@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="logo">Todo App</h1>
+    <div class="header-controls">
+      <button id="theme-toggle" class="icon-btn" title="Toggle theme">🌗</button>
+      <button id="clear-completed" class="ghost-btn">Clear Completed</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="add-area glass">
+      <div class="inputs">
+        <input id="todo-input" type="text" placeholder="What needs to be done?" />
+        <input id="todo-date" type="date" />
+        <select id="todo-priority" aria-label="Priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="add-btn" class="neon-btn">Add Task</button>
+      </div>
+    </section>
+
+    <section class="filters glass">
+      <div class="filter-group">
+        <label><input type="radio" name="view" value="all" checked /> All</label>
+        <label><input type="radio" name="view" value="active" /> Active</label>
+        <label><input type="radio" name="view" value="completed" /> Completed</label>
+      </div>
+      <div class="sort-group">
+        <label>Sort:
+          <select id="sort-by">
+            <option value="created">Created</option>
+            <option value="priority">Priority</option>
+            <option value="due">Due Date</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="todo-list-container">
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-msg" class="empty-msg">No tasks — add something productive ✨</p>
+    </section>
+  </main>
+
+  <footer class="app-footer glass">
+  <div id="stats">0 tasks • 0 active</div>
+
+  <div class="footer-actions">
+    <button id="export-json" class="ghost-btn">Export</button>
+    <button id="import-json" class="ghost-btn">Import</button>
+    <input id="import-file" type="file" accept="application/json" style="display:none" />
+  </div>
+</footer>
+
+<!-- ❤️ Made with love -->
+<div class="made-with-love">
+  Made with <span class="heart">❤️</span> by <strong>Rahul Raj Singh</strong>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

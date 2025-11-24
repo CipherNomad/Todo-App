@@ -1,0 +1,199 @@
+:root{
+  --bg:#0b1020;
+  --card: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --accent1: linear-gradient(135deg,#00ffd5,#00a3ff 60%,#7a00ff);
+  --neon:#39ff14;
+  --muted: rgba(255,255,255,0.7);
+  --danger: #ff416c;
+  --success: #2ee6a7;
+  --shadow: 0 8px 30px rgba(0,0,0,0.5);
+  --glass-blur: 10px;
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Light theme will invert some vars when .light-theme is set on body */
+body.light-theme {
+  --bg: linear-gradient(180deg,#f4f7fb,#e9f0ff);
+  --card: rgba(255,255,255,0.8);
+  --glass-border: rgba(0,0,0,0.06);
+  --muted: #333;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background: radial-gradient(1000px 600px at 10% 20%, rgba(122,0,255,0.12), transparent),
+              radial-gradient(800px 500px at 90% 80%, rgba(0,163,255,0.08), transparent),
+              var(--bg);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:28px;
+  transition:background 350ms ease, color 300ms ease;
+  color:var(--muted);
+  -webkit-font-smoothing:antialiased;
+}
+
+
+/* Header */
+.app-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  max-width:1000px;
+  margin:0 auto;
+  width:100%;
+}
+.logo{
+  margin:0;
+  font-size:22px;
+  letter-spacing:0.6px;
+  background:var(--accent1);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.header-controls{display:flex;gap:10px;align-items:center}
+
+/* Buttons */
+.icon-btn, .ghost-btn, .neon-btn{
+  border:0;
+  cursor:pointer;
+  border-radius:10px;
+  padding:8px 12px;
+  font-weight:600;
+}
+.icon-btn{background:transparent;color:var(--muted);font-size:18px}
+.ghost-btn{background:transparent;border:1px solid var(--glass-border);color:var(--muted)}
+.neon-btn{
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  color:white;
+  padding:10px 16px;
+  border-radius:12px;
+  box-shadow: 0 6px 30px rgba(74,0,255,0.12), 0 0 18px rgba(0,163,255,0.08);
+  position:relative;
+  overflow:hidden;
+}
+.neon-btn::before{
+  content:"";
+  position:absolute; inset:0;
+  background:var(--accent1);
+  mix-blend-mode:overlay;
+  opacity:0.12;
+  transform:translateX(-30%);
+  transition:transform .45s ease;
+}
+.neon-btn:hover::before{transform:translateX(0)}
+
+/* Glass card */
+.glass{
+  background:var(--card);
+  border-radius:14px;
+  border:1px solid var(--glass-border);
+  padding:12px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+/* Add area */
+.app-main{max-width:1000px;margin:0 auto; width:100%}
+.add-area{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.inputs{display:flex;gap:12px;flex:1;align-items:center}
+#todo-input{
+  flex:1;padding:12px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);
+  font-size:16px;outline:none;
+}
+#todo-date, #todo-priority{
+  padding:10px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:var(--muted);
+}
+
+/* Filters */
+.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.filter-group label, .sort-group label{margin-right:12px;font-size:14px;color:var(--muted)}
+
+/* Todo list */
+.todo-list-container{max-width:1000px;margin:6px auto 0; width:100%}
+.todo-list{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:80px}
+.empty-msg{text-align:center;color:var(--muted);opacity:0.7}
+
+.todo-item{
+  display:grid;
+  grid-template-columns: 36px 1fr 160px 120px;
+  gap:12px;
+  align-items:center;
+  padding:12px;
+  border-radius:10px;
+  transition: transform .25s cubic-bezier(.2,.9,.2,1), opacity .25s linear;
+  position:relative;
+  overflow:hidden;
+  border:1px solid transparent;
+}
+.todo-item.dragging{opacity:0.5; transform:scale(.98); box-shadow: 0 18px 40px rgba(0,0,0,0.35)}
+.todo-item.fade-in{animation:fadeIn .36s ease both}
+@keyframes fadeIn{from{opacity:0; transform: translateY(6px)} to{opacity:1; transform:none}}
+
+/* checkbox */
+.todo-item .check-wrap{display:flex;align-items:center;justify-content:center}
+.todo-checkbox{width:18px;height:18px;border-radius:4px;border:2px solid rgba(255,255,255,0.12);background:transparent;cursor:pointer}
+.todo-checkbox:checked{background:linear-gradient(90deg,#00ffd5,#7a00ff);border:0;box-shadow:0 6px 18px rgba(58,0,255,0.12)}
+
+/* content */
+.todo-title{font-size:15px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.todo-title.completed{text-decoration:line-through;color:rgba(200,200,200,0.45)}
+.todo-meta{font-size:13px;color:rgba(200,200,200,0.45);display:flex;gap:8px;align-items:center}
+
+/* priority badge */
+.badge{padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:0.6px}
+.badge.low{background:rgba(46,230,167,0.12);color:var(--success);border:1px solid rgba(46,230,167,0.12)}
+.badge.medium{background:rgba(255,209,77,0.07);color:#ffbf00;border:1px solid rgba(255,209,77,0.07)}
+.badge.high{background:rgba(255,65,108,0.06);color:var(--danger);border:1px solid rgba(255,65,108,0.06)}
+
+/* action buttons */
+.item-actions{display:flex;gap:8px;justify-content:flex-end}
+.btn-small{padding:8px 10px;border-radius:8px;font-size:13px;border:0;cursor:pointer}
+.edit-btn{background:transparent;border:1px solid var(--glass-border);color:var(--muted)}
+.del-btn{background:transparent;border:1px solid rgba(255,65,108,0.12);color:var(--danger)}
+
+/* footer */
+.app-footer{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+
+/* small screens */
+@media (max-width:720px){
+  .todo-item{grid-template-columns: 36px 1fr; grid-auto-rows: auto; gap:8px}
+  .todo-item .todo-meta{grid-column:1/ -1}
+  .item-actions{grid-column:1/-1;justify-content:flex-start}
+  .inputs{flex-direction:column;align-items:stretch}
+  .add-area{flex-direction:column;align-items:stretch}
+}
+
+/* subtle hover */
+.todo-item:hover{transform: translateY(-4px)}
+
+.made-with-love {
+  text-align: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  opacity: 0.8;
+  padding-bottom: 10px;
+}
+
+.made-with-love .heart {
+  color: #ff4d6d;
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+  60% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
